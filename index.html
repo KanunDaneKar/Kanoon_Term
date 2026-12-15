@@ -14380,12 +14380,1979 @@ storeFile=C:\\Users\\<span class="hl">YourName</span>\\release-key.jks</pre>
   </div>
 </template>
 
+
+<!-- جزوه: جزوه اکتشافی جنگو | روز سوم — شروع پروژه‌ی دانکار | شناسه: note-django-3 -->
+<template id="note-django-3" data-note-document="true" data-title="جزوه اکتشافی جنگو | روز سوم — شروع پروژه‌ی دانکار" data-lang="fa" data-dir="rtl">
+  <div data-note-head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جزوه اکتشافی جنگو | روز سوم — شروع پروژه‌ی دانکار</title>
+<link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root{
+    --bg:#f6f3ee;
+    --paper:#ffffff;
+    --ink:#1c2431;
+    --muted:#6b7280;
+    --teal:#0d7268;
+    --teal-2:#0f8a7e;
+    --teal-soft:#e3f5f1;
+    --amber:#b06a12;
+    --amber-soft:#fdf2dd;
+    --line:#e7e2d9;
+    --code-bg:#1b2330;
+    --code-text:#dbe4f0;
+    --radius:18px;
+    --shadow:0 1px 2px rgba(28,36,49,.04), 0 14px 34px -14px rgba(28,36,49,.18);
+  }
+
+  html{
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust:100%;
+  }
+
+  body{
+    font-family:'Vazirmatn', system-ui, -apple-system, sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    font-size:17px;
+    line-height:1.95;
+    background-image:
+      radial-gradient(900px 520px at 100% 0%, rgba(13,114,104,.07), transparent 62%),
+      radial-gradient(800px 520px at 0% 100%, rgba(176,106,18,.06), transparent 62%);
+    background-attachment:fixed;
+  }
+
+  /* ===== نوار پیشرفت ===== */
+  .progress{
+    position:fixed; top:0; right:0; height:4px; width:100%;
+    background:linear-gradient(90deg,var(--teal),var(--teal-2));
+    transform-origin:right center;
+    transform:scaleX(0);
+    z-index:100;
+    animation:grow linear both;
+    animation-timeline:scroll(root);
+  }
+  @keyframes grow{ from{ transform:scaleX(0) } to{ transform:scaleX(1) } }
+
+  /* ===== ساختار اسلاید ===== */
+  .slide{
+    min-height:100vh;
+    scroll-snap-align:start;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:clamp(28px,6vh,84px) clamp(20px,6vw,76px);
+    position:relative;
+  }
+  .slide-inner{ width:100%; max-width:1000px; }
+
+  /* ===== تیترها ===== */
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:10px;
+    font-size:13px; font-weight:600; color:var(--teal);
+    letter-spacing:.04em; margin-bottom:16px;
+  }
+  .eyebrow .num{
+    min-width:36px; height:36px; padding:0 10px;
+    border-radius:12px;
+    background:var(--teal); color:#fff;
+    display:grid; place-items:center;
+    font-size:15px; font-weight:700;
+    box-shadow:0 6px 16px -6px rgba(13,114,104,.6);
+  }
+  h2.title{
+    font-size:clamp(26px,3.4vw,42px);
+    font-weight:800;
+    line-height:1.35;
+    letter-spacing:-.01em;
+    margin-bottom:12px;
+  }
+  .lead{
+    color:var(--muted);
+    font-size:clamp(15px,1.5vw,18px);
+    max-width:64ch;
+  }
+
+  /* ===== کارت‌ها ===== */
+  .grid-2{
+    display:grid; grid-template-columns:1fr 1fr;
+    gap:16px; margin-top:24px;
+  }
+  @media (max-width:760px){ .grid-2{ grid-template-columns:1fr; } }
+  .card{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:18px 20px;
+    box-shadow:var(--shadow);
+    font-size:15.5px;
+  }
+  .card h4{
+    font-size:15px; font-weight:700; margin-bottom:6px;
+    display:flex; align-items:center; gap:8px;
+  }
+  .card p{ color:var(--muted); font-size:14.5px; line-height:1.85; }
+  .card .ic{
+    width:26px; height:26px; border-radius:9px;
+    background:var(--teal-soft); color:var(--teal);
+    display:grid; place-items:center; font-size:14px; flex:none;
+  }
+
+  /* ===== ترمینال ===== */
+  .terminal{
+    margin-top:24px;
+    border-radius:14px;
+    overflow:hidden;
+    background:var(--code-bg);
+    box-shadow:0 20px 40px -20px rgba(27,35,48,.55);
+    direction:ltr;
+  }
+  .terminal-bar{
+    display:flex; align-items:center; gap:7px;
+    padding:10px 14px;
+    background:rgba(255,255,255,.05);
+    border-bottom:1px solid rgba(255,255,255,.06);
+  }
+  .terminal-bar i{
+    width:11px; height:11px; border-radius:50%; display:block;
+  }
+  .terminal-bar i:nth-child(1){ background:#ff5f57 }
+  .terminal-bar i:nth-child(2){ background:#febc2e }
+  .terminal-bar i:nth-child(3){ background:#28c840 }
+  .terminal-bar em{
+    margin-left:auto; font-style:normal;
+    font-size:10.5px; letter-spacing:.12em;
+    color:rgba(255,255,255,.35); text-transform:uppercase;
+  }
+  .terminal pre{
+    margin:0; padding:16px 18px 20px;
+    font-family:'JetBrains Mono','Fira Code',ui-monospace,monospace;
+    font-size:13.5px; line-height:1.9;
+    color:var(--code-text);
+    overflow-x:auto;
+    white-space:pre;
+    text-align:left;
+  }
+  .terminal .cmt{ color:#69788f }
+  .terminal .pr{ color:#4ec9b0 }
+  .terminal .st{ color:#ce9178 }
+  .terminal .kw{ color:#c586c0 }
+  .terminal .fn{ color:#dcdcaa }
+
+  /* ===== جعبه موفقیت ===== */
+  .success{
+    margin-top:26px;
+    display:flex; gap:14px; align-items:flex-start;
+    background:var(--teal-soft);
+    border:1px solid rgba(13,114,104,.2);
+    border-radius:16px;
+    padding:16px 20px;
+    font-size:15px;
+  }
+  .success .check{
+    width:30px; height:30px; border-radius:50%;
+    background:var(--teal); color:#fff;
+    display:grid; place-items:center;
+    font-size:15px; flex:none;
+    box-shadow:0 6px 16px -6px rgba(13,114,104,.7);
+  }
+  .success strong{ display:block; color:var(--teal); font-size:15px; margin-bottom:2px; }
+  .success span{ color:#0b5a52; font-size:14.5px; line-height:1.8; }
+
+  /* ===== جعبه کشف ===== */
+  .explore{
+    margin-top:18px;
+    border:1.5px dashed rgba(176,106,18,.45);
+    background:var(--amber-soft);
+    border-radius:16px;
+    padding:14px 20px;
+    font-size:15px;
+    color:#6b4410;
+  }
+  .explore b{ color:var(--amber); }
+
+  /* ===== جعبه چرایی ===== */
+  .why{
+    margin-top:18px;
+    background:#eef2fb;
+    border:1px solid rgba(58,92,168,.22);
+    border-radius:16px;
+    padding:14px 20px;
+    font-size:15px;
+    color:#2b3d63;
+  }
+  .why b{ color:#3a5ca8; }
+  .why span{ display:block; margin-top:4px; font-size:14.5px; line-height:1.85; }
+
+  /* ===== کاور ===== */
+  .cover{ text-align:center; }
+  .cover .badge{
+    display:inline-block;
+    font-size:13px; font-weight:700; letter-spacing:.06em;
+    color:var(--teal);
+    background:var(--teal-soft);
+    border:1px solid rgba(13,114,104,.2);
+    padding:7px 18px; border-radius:999px;
+    margin-bottom:28px;
+  }
+  .cover h1{
+    font-size:clamp(38px,7vw,78px);
+    font-weight:900;
+    line-height:1.22;
+    letter-spacing:-.02em;
+    margin-bottom:22px;
+  }
+  .cover h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg,var(--teal),var(--teal-2));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .cover p{
+    color:var(--muted);
+    font-size:clamp(16px,1.8vw,20px);
+    max-width:52ch; margin:0 auto;
+  }
+  .cover .meta{
+    margin-top:40px;
+    display:inline-flex; gap:26px; flex-wrap:wrap; justify-content:center;
+    font-size:14px; color:var(--muted);
+  }
+  .cover .meta span{ display:flex; align-items:center; gap:8px; }
+  .cover .meta b{ color:var(--ink); font-weight:700; }
+
+  /* ===== راهنمای پایین ===== */
+  .down-hint{
+    position:absolute; bottom:26px; left:50%;
+    transform:translateX(-50%);
+    display:flex; flex-direction:column; align-items:center; gap:4px;
+    color:#9aa0a8; font-size:12.5px;
+    text-align:center;
+  }
+  .down-hint i{
+    font-style:normal; font-size:16px;
+    animation:bob 1.9s ease-in-out infinite;
+  }
+  @keyframes bob{
+    0%,100%{ transform:translateY(0) }
+    50%{ transform:translateY(7px) }
+  }
+
+  /* ===== نقشه راه ===== */
+  .roadmap{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:14px;
+    margin-top:34px;
+  }
+  @media (max-width:820px){ .roadmap{ grid-template-columns:repeat(2,1fr); } }
+  .rm{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:18px 16px;
+    box-shadow:var(--shadow);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  .rm:hover{ transform:translateY(-3px); }
+  .rm .n{
+    font-size:12px; font-weight:800; color:var(--teal);
+    display:block; margin-bottom:8px; letter-spacing:.08em;
+  }
+  .rm b{ display:block; font-size:15px; margin-bottom:3px; }
+  .rm i{
+    font-style:normal; font-size:12.5px; color:var(--muted); line-height:1.7;
+  }
+
+  /* کد درون‌خطی */
+  code.inline{
+    font-family:'JetBrains Mono',ui-monospace,monospace;
+    font-size:13px;
+    background:#eef0f3;
+    color:#0b5a52;
+    padding:2px 7px;
+    border-radius:6px;
+    direction:ltr;
+    display:inline-block;
+    unicode-bidi:embed;
+  }
+
+  /* ===== جدول کوچک مقایسه ===== */
+  .table{
+    margin-top:24px;
+    width:100%;
+    border-collapse:separate;
+    border-spacing:0;
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    font-size:14.5px;
+  }
+  .table th, .table td{
+    padding:12px 16px;
+    text-align:right;
+    border-bottom:1px solid var(--line);
+  }
+  .table th{
+    background:var(--teal-soft);
+    color:var(--teal);
+    font-size:13.5px;
+    font-weight:700;
+  }
+  .table tr:last-child td{ border-bottom:none; }
+  .table td:first-child{ font-weight:600; color:var(--ink); }
+  .table td{ color:var(--muted); }
+</style>
+  </div>
+  <div data-note-body>
+<div class="progress"></div>
+
+<!-- ================= اسلاید ۱ : کاور ================= -->
+<section class="slide cover">
+  <div class="slide-inner">
+    <div class="badge">روز سوم · پروژه‌ی دانکار</div>
+    <h1>از صفر،<br><em>تا صفحه‌ی خانه</em></h1>
+    <p>امروز یک پروژه‌ی واقعی می‌سازیم. از venv شروع می‌کنیم، پروژه را با اسم دانکار می‌زنیم و در آخر، اولین URL به صفحه‌ی خانه وصل می‌شود.</p>
+    <div class="meta">
+      <span>🧪 <b>venv</b> و چرایی‌اش</span>
+      <span>🏗️ <b>پروژه‌ی دانکار</b></span>
+      <span>🏠 <b>اپ Home</b> و اولین URL</span>
+    </div>
+  </div>
+  <div class="down-hint"><i>↓</i><span>آرام اسکرول کن</span></div>
+</section>
+
+<!-- ================= اسلاید ۲ : نقشه راه ================= -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">۰</span> نقشه راه</div>
+    <h2 class="title">مسیر امروز کجاست؟</h2>
+    <p class="lead">روز اول و دوم جنگو را شناختیم و اصول را دیدیم. امروز اولین پروژه‌ی واقعی‌مان را از صفر می‌سازیم؛ پروژه‌ای به نام «دانکار».</p>
+
+    <div class="roadmap">
+      <div class="rm"><span class="n">گام ۱</span><b>محیط مجازی</b><i>ساخت venv و چرایی‌اش</i></div>
+      <div class="rm"><span class="n">گام ۲</span><b>نصب جنگو</b><i>داخل همان محیط</i></div>
+      <div class="rm"><span class="n">گام ۳</span><b>پروژه‌ی دانکار</b><i>ساخت پروژه با startproject</i></div>
+      <div class="rm"><span class="n">گام ۴</span><b>اپ Home</b><i>ساخت اپ و اولین صفحه</i></div>
+    </div>
+  </div>
+  <div class="down-hint"><i>↓</i></div>
+</section>
+
+<!-- ================= گام ۱ : venv ================= -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">۱</span> گام اول</div>
+    <h2 class="title">محیط مجازی، اتاقِ تمیزِ پروژه</h2>
+    <p class="lead">قبل از هر کاری، یک «اتاق» جدا برای پروژه می‌سازیم. اسمش <b>venv</b> است — محیط مجازی پایتون. بیا اول ببینیم چرا.</p>
+
+    <div class="why">
+      <b>چرا venv؟</b>
+      <span>اگر پکیج‌ها را مستقیم روی پایتون سیستم نصب کنی، بین همه‌ی پروژه‌ها مشترک می‌شوند. ممکن است پروژه‌ای به نسخه‌ی قدیمی جنگو نیاز داشته باشد و پروژه‌ی دیگر به نسخه‌ی جدید. آن‌وقت چه می‌شود؟ دعوا! venv برای هر پروژه یک پایتون و یک پکیج‌باکس جدا می‌سازد تا هیچ‌وقت با هم قاطی نشوند.</span>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>terminal</em></div>
+<pre><span class="cmt"># ساخت پوشه‌ی پروژه و ورود به آن</span>
+<span class="pr">$</span> mkdir danekar
+<span class="pr">$</span> cd danekar
+
+<span class="cmt"># ساخت محیط مجازی</span>
+<span class="pr">$</span> python -m venv venv
+
+<span class="cmt"># فعال‌سازی — ویندوز</span>
+<span class="pr">$</span> venv\Scripts\activate
+
+<span class="cmt"># فعال‌سازی — مک / لینوکس</span>
+<span class="pr">$</span> source venv/bin/activate</pre>
+    </div>
+
+    <div class="explore">
+      <b>🔍 خودت کشف کن:</b> بعد از فعال‌سازی، به اول خط ترمینال نگاه کن. یک <code class="inline">(venv)</code> اضافه شده؟ همان علامت یعنی الان داخل اتاق پروژه هستی. هر پکیجی که نصب کنی، فقط داخل همین اتاق می‌ماند.
+    </div>
+
+    <div class="success">
+      <div class="check">✓</div>
+      <div>
+        <strong>موفقیت این گام</strong>
+        <span>پوشه‌ی <code class="inline">danekar</code> و محیط مجازی <code class="inline">venv</code> ساخته شد و فعال است. حالا پروژه‌ات یک اتاق خصوصی دارد.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= گام ۲ : نصب جنگو داخل venv ================= -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">۲</span> گام دوم</div>
+    <h2 class="title">نصب جنگو، داخل همان اتاق</h2>
+    <p class="lead">حالا که داخل venv هستیم، جنگو را فقط برای همین پروژه نصب می‌کنیم. این یک عادت مهم است — نه نصب سراسری.</p>
+
+    <div class="table">
+      <tr>
+        <th>روش نصب</th>
+        <th>کجا می‌نشیند؟</th>
+        <th>مناسب چه وقت؟</th>
+      </tr>
+      <tr>
+        <td>داخل venv</td>
+        <td>فقط همین پروژه</td>
+        <td>همیشه — عادت اصلی</td>
+      </tr>
+      <tr>
+        <td>سراسری (global)</td>
+        <td>روی پایتون کل سیستم</td>
+        <td>هیچ‌وقت برای پروژه‌های واقعی</td>
+      </tr>
+    </table>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>terminal (venv فعال)</em></div>
+<pre><span class="cmt"># نصب جنگو داخل محیط مجازی</span>
+<span class="pr">$</span> pip install django
+
+<span class="cmt"># بررسی نسخه</span>
+<span class="pr">$</span> python -m django --version</pre>
+    </div>
+
+    <div class="explore">
+      <b>🔍 خودت کشف کن:</b> قبل از فعال بودن venv، دستور <code class="inline">pip list</code> را بزن، و بعد از فعال بودن دوباره بزن. تفاوت را ببین. این همان دلیل وجود venv است — هر اتاق، پکیج‌های خودش را دارد.
+    </div>
+
+    <div class="success">
+      <div class="check">✓</div>
+      <div>
+        <strong>موفقیت این گام</strong>
+        <span>جنگو داخل venv نصب شد و نسخه‌اش را دیدی. دیگر هیچ پروژه‌ی دیگری با این جنگو کاری ندارد.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= گام ۳ : ساخت پروژه دانکار ================= -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">۳</span> گام سوم</div>
+    <h2 class="title">پروژه‌ی دانکار را بساز</h2>
+    <p class="lead">حالا وقت ساختن خود پروژه است. نامش را می‌گذاریم <b>danekar</b> — یک آکادمی/فروشگاه آموزشی. دستور را با دقت بنویس.</p>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>terminal (venv فعال)</em></div>
+<pre><span class="cmt"># ساخت پروژه با نام danekar</span>
+<span class="pr">$</span> django-admin startproject danekar .
+
+<span class="cmt"># 🔎 نکته: آن نقطه آخر مهم است!</span></pre>
+    </div>
+
+    <div class="why">
+      <b>چرا نقطه‌ی آخر مهم است؟</b>
+      <span>اگر <code class="inline">startproject danekar</code> بدون نقطه بزنی، جنگو یک پوشه‌ی اضافه‌ی هم‌نام می‌سازد و ساختار پروژه دو لایه می‌شود. با نقطه، پوشه‌ی مدیریتی <code class="inline">danekar</code> در همان‌جایی که هستی ساخته می‌شود و ساختار تمیز و تخت می‌ماند.</span>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>ساختار پوشه‌ها</em></div>
+<pre>danekar/
+├── manage.py
+└── danekar/
+    ├── settings.py
+    ├── urls.py
+    ├── wsgi.py
+    └── asgi.py</pre>
+    </div>
+
+    <div class="explore">
+      <b>🔍 خودت کشف کن:</b> پوشه‌ی <code class="inline">danekar</code> را باز کن. فایل <code class="inline">manage.py</code> را می‌بینی؟ همین فایل، ابزار اصلی توست. بقیه‌ی فایل‌ها داخل پوشه‌ی هم‌نام <code class="inline">danekar</code> هستند — یک پوشه برای تنظیمات.
+    </div>
+
+    <div class="success">
+      <div class="check">✓</div>
+      <div>
+        <strong>موفقیت این گام</strong>
+        <span>پروژه‌ی <code class="inline">danekar</code> ساخته شد. حالا یک اسکلت واقعی جنگو داری — آماده برای اضافه کردن اپ.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= اجرای سرور ================= -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">۴</span> گام فرعی</div>
+    <h2 class="title">یک نگاه به پروژه‌ی خالی</h2>
+    <p class="lead">قبل از اضافه کردن اپ، بیا مطمئن شویم پروژه‌ی خالی درست کار می‌کند. سرور را روشن کن و موشک جنگو را ببین.</p>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>terminal (venv فعال)</em></div>
+<pre><span class="cmt"># سرور محلی جنگو را روشن کن</span>
+<span class="pr">$</span> python manage.py runserver
+
+<span class="cmt"># برو به آدرس زیر در مرورگر</span>
+<span class="cmt"># http://127.0.0.1:8000</span></pre>
+    </div>
+
+    <div class="explore">
+      <b>🔍 خودت کشف کن:</b> در مرورگر باز کن و ببین چه صفحه‌ای می‌آید. آن موشک نشانه‌ی چیست؟ نشانه‌ی اینکه پروژه‌ات سالم است و آماده‌ی اپ گرفتن. اگر خطا دیدی، احتمالاً venv فعال نیست یا دستور را اشتباه زده‌ای.
+    </div>
+
+    <div class="success">
+      <div class="check">✓</div>
+      <div>
+        <strong>موفقیت این گام</strong>
+        <span>سرور جنگو بالا آمد و صفحه‌ی پیش‌فرض را دیدی. پروژه‌ی خالی سالم است.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= گام ۴ : اپ Home ================= -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">۵</span> گام چهارم</div>
+    <h2 class="title">اپ Home — خانه‌ی سایت</h2>
+    <p class="lead">حالا اولین اپ پروژه را می‌سازیم. اسمش را می‌گذاریم <b>home</b> — چون قرار است صفحه‌ی اصلی سایت را نگه دارد.</p>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>terminal (venv فعال)</em></div>
+<pre><span class="cmt"># ساخت اپلیکیشن home</span>
+<span class="pr">$</span> python manage.py startapp home</pre>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>home/views.py</em></div>
+<pre><span class="kw">from</span> django.http <span class="kw">import</span> HttpResponse
+
+<span class="kw">def</span> <span class="fn">home</span>(request):
+    <span class="kw">return</span> HttpResponse(<span class="st">"به دانکار خوش آمدید 🌱"</span>)</pre>
+    </div>
+
+    <div class="why">
+      <b>چرا فقط یک HttpResponse ساده؟</b>
+      <span>چون هدف این گام، وصل کردنِ مسیر است، نه ساختن ظاهر. اول مطمئن شو «مسیر → ویو → پاسخ» کار می‌کند. بعد در گام‌های بعدی، این پاسخ را به یک قالب HTML واقعی تبدیل می‌کنیم — همان‌طور که در ویدیوی «طراحی UI با GPT» خواهی دید.</span>
+    </div>
+
+    <div class="explore">
+      <b>🔍 خودت کشف کن:</b> پوشه‌ی <code class="inline">home</code> را باز کن. فایل‌های <code class="inline">views.py</code>، <code class="inline">models.py</code>، <code class="inline">admin.py</code> و <code class="inline">apps.py</code> را می‌بینی. اسمشان را به خاطر بسپار — در روزهای بعد با همه‌شان کار داریم.
+    </div>
+
+    <div class="success">
+      <div class="check">✓</div>
+      <div>
+        <strong>موفقیت این گام</strong>
+        <span>اپ <code class="inline">home</code> ساخته شد و تابع <code class="inline">home</code> در <code class="inline">views.py</code> آماده است. حالا فقط باید به یک URL وصلش کنیم.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ثبت اپ در settings ================= -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">۶</span> گام پنجم</div>
+    <h2 class="title">اپ را به پروژه معرفی کن</h2>
+    <p class="lead">جنگو باید بداند که اپ <code class="inline">home</code> وجود دارد. این کار در فایل تنظیمات پروژه انجام می‌شود.</p>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>danekar/settings.py</em></div>
+<pre>INSTALLED_APPS = [
+    <span class="st">'django.contrib.admin'</span>,
+    <span class="st">'django.contrib.auth'</span>,
+    <span class="st">'django.contrib.contenttypes'</span>,
+    <span class="st">'django.contrib.sessions'</span>,
+    <span class="st">'django.contrib.messages'</span>,
+    <span class="st">'django.contrib.staticfiles'</span>,
+
+    <span class="st">'home'</span>,   <span class="cmt"># ← این خط را اضافه کن</span>
+]</pre>
+    </div>
+
+    <div class="why">
+      <b>چرا این خط لازم است؟</b>
+      <span>بدون این خط، جنگو اپ <code class="inline">home</code> را نمی‌شناسد. یعنی مدل‌هایش را نمی‌بیند، قالب‌هایش را پیدا نمی‌کند و در پنل ادمین هم نمایش داده نمی‌شود. این خط، «معرفی رسمی» اپ به پروژه است.</span>
+    </div>
+
+    <div class="success">
+      <div class="check">✓</div>
+      <div>
+        <strong>موفقیت این گام</strong>
+        <span>اپ <code class="inline">home</code> در <code class="inline">INSTALLED_APPS</code> ثبت شد. حالا جنگو رسماً آن را می‌شناسد.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= اولین URL ================= -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">۷</span> گام ششم</div>
+    <h2 class="title">اولین URL، به صفحه‌ی خانه</h2>
+    <p class="lead">این لحظه‌ی اصلی امروز است. می‌خواهیم آدرس ریشه‌ی سایت (<code class="inline">/</code>) به تابع <code class="inline">home</code> وصل شود و پیام خوش‌آمد را نشان دهد.</p>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>danekar/urls.py</em></div>
+<pre><span class="kw">from</span> django.contrib <span class="kw">import</span> admin
+<span class="kw">from</span> django.urls <span class="kw">import</span> path
+
+<span class="kw">from</span> home <span class="kw">import</span> views <span class="kw">as</span> home_views   <span class="cmt"># ← اضافه کن</span>
+
+urlpatterns = [
+    path(<span class="st">'admin/'</span>, admin.site.urls),
+    path(<span class="st">''</span>, home_views.home, name=<span class="st">'home'</span>),  <span class="cmt"># ← اضافه کن</span>
+]</pre>
+    </div>
+
+    <div class="why">
+      <b>چرا <code class="inline">home_views</code>؟</b>
+      <span>چون اسم اپ ما <code class="inline">home</code> است و تابع ویو هم <code class="inline">home</code> — اگر مستقیم <code class="inline">from home import views</code> بنویسیم و بعد <code class="inline">views.home</code> صدا بزنیم، درست کار می‌کند. اما برای خوانایی بیشتر و جلوگیری از تداخل، اسمش را <code class="inline">home_views</code> می‌گذاریم تا در فایل‌های بزرگ‌تر گیج نشویم.</span>
+    </div>
+
+    <div class="terminal">
+      <div class="terminal-bar"><i></i><i></i><i></i><em>terminal</em></div>
+<pre><span class="cmt"># سرور را دوباره روشن کن</span>
+<span class="pr">$</span> python manage.py runserver
+
+<span class="cmt"># برو به آدرس ریشه</span>
+<span class="cmt"># http://127.0.0.1:8000/</span></pre>
+    </div>
+
+    <div class="explore">
+      <b>🔍 خودت کشف کن:</b> اگر مسیر را به <code class="inline">path('salam/', home_views.home)</code> تغییر بدهی، باید چه آدرسی را باز کنی تا پیام را ببینی؟ امتحان کن. این یعنی URL واقعاً «درِ ورودی» است — هر چه بنویسی، همان آدرس باز می‌شود.
+    </div>
+
+    <div class="success">
+      <div class="check">✓</div>
+      <div>
+        <strong>موفقیت این گام — پایان روز سوم</strong>
+        <span>آدرس ریشه‌ی سایت به تابع <code class="inline">home</code> وصل شد و پیام «به دانکار خوش آمدید» را در مرورگر دیدی. اولین URL پروژه‌ی دانکار زنده است.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= جمع‌بندی ================= -->
+<section class="slide">
+  <div class="slide-inner">
+    <div class="eyebrow"><span class="num">✓</span> جمع‌بندی روز سوم</div>
+    <h2 class="title">ببین امروز چه ساختی</h2>
+    <p class="lead">از یک پوشه‌ی خالی شروع کردی و به صفحه‌ی خانه‌ی پروژه‌ی دانکار رسیدی. مسیر را یک بار مرور کنیم.</p>
+
+    <div class="table">
+      <tr>
+        <th>گام</th>
+        <th>چه کردیم</th>
+        <th>نتیجه‌ی ملموس</th>
+      </tr>
+      <tr>
+        <td>۱</td>
+        <td>ساخت venv و فعال‌سازی</td>
+        <td>اتاق خصوصی پروژه</td>
+      </tr>
+      <tr>
+        <td>۲</td>
+        <td>نصب جنگو داخل venv</td>
+        <td>جنگوی مخصوص همین پروژه</td>
+      </tr>
+      <tr>
+        <td>۳</td>
+        <td>startproject danekar .</td>
+        <td>اسکلت پروژه</td>
+      </tr>
+      <tr>
+        <td>۴</td>
+        <td>startapp home</td>
+        <td>اپ خانه</td>
+      </tr>
+      <tr>
+        <td>۵</td>
+        <td>ثبت اپ در INSTALLED_APPS</td>
+        <td>جنگو اپ را شناخت</td>
+      </tr>
+      <tr>
+        <td>۶</td>
+        <td>path('', home_views.home)</td>
+        <td>صفحه‌ی خانه در مرورگر</td>
+      </tr>
+    </div>
+
+    <div class="explore">
+      <b>🔍 خودت کشف کن:</b> یک بار دیگر از اول تا اینجا را در ذهنت مرور کن. کدام گام برایت روشن‌تر بود؟ کدام گام را باید دوباره ببینی؟ همان را در ویدیوهای بالا پیدا کن و با جزوه هم‌قدم شو.
+    </div>
+  </div>
+  <div class="down-hint"><i>↑</i><span>هر وقت خواستی، برگرد</span></div>
+</section>
+  </div>
+</template>
+
+
+<!-- جزوه: جزوه تعاملی فلاتر | روز دوم — ساخت اپ To-Do List | شناسه: note-flutter-2 -->
+<template id="note-flutter-2" data-note-document="true" data-title="جزوه تعاملی فلاتر | روز دوم — ساخت اپ To-Do List" data-lang="fa" data-dir="rtl">
+  <div data-note-head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جزوه تعاملی فلاتر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #027dfd;
+    --accent-soft: #e0efff;
+    --green: #10b981;
+    --green-soft: #ecfdf5;
+    --amber: #f59e0b;
+    --amber-soft: #fffbeb;
+    --border: #e2e8f0;
+    --code-bg: #0f172a;
+  }
+
+  html, body {
+    height: 100%;
+    overflow: hidden;
+  }
+
+  body {
+    font-family: 'Vazirmatn', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.9;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ---------- Progress bar ---------- */
+  .progress {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: #e2e8f0;
+    z-index: 100;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent), #38bdf8);
+    transition: width .35s ease;
+  }
+
+  /* ---------- Deck ---------- */
+  .deck {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+  }
+
+  .slide {
+    position: absolute;
+    inset: 0;
+    padding: 56px 8vw 100px;
+    display: none;
+    overflow-y: auto;
+    flex-direction: column;
+  }
+  .slide.active {
+    display: flex;
+    animation: fadeUp .4s ease;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(14px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide::-webkit-scrollbar { width: 8px; }
+  .slide::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+  /* ---------- Typography ---------- */
+  .kicker {
+    display: inline-block;
+    font-size: .78rem;
+    font-weight: 700;
+    letter-spacing: .5px;
+    color: var(--accent);
+    background: var(--accent-soft);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 16px;
+    width: fit-content;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 900;
+    line-height: 1.3;
+    margin-bottom: 14px;
+  }
+  h2 {
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    font-weight: 800;
+    line-height: 1.4;
+    margin-bottom: 20px;
+  }
+  h3 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 22px 0 10px;
+    color: var(--text);
+  }
+  p {
+    font-size: 1.02rem;
+    margin-bottom: 14px;
+    color: #334155;
+  }
+  .lead {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 780px;
+  }
+  strong { color: var(--text); font-weight: 700; }
+  em { font-style: normal; color: var(--accent); font-weight: 600; }
+
+  ul, ol {
+    margin: 10px 0 18px 0;
+    padding-right: 24px;
+  }
+  li {
+    font-size: 1.02rem;
+    margin-bottom: 10px;
+    color: #334155;
+  }
+  li::marker { color: var(--accent); font-weight: 700; }
+
+  /* ---------- Cards & callouts ---------- */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 26px;
+    margin: 16px 0;
+    box-shadow: 0 1px 3px rgba(15,23,42,.04);
+  }
+
+  .callout {
+    display: flex;
+    gap: 14px;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin: 16px 0;
+    font-size: .98rem;
+  }
+  .callout .icon {
+    font-size: 1.3rem;
+    flex-shrink: 0;
+    line-height: 1.5;
+  }
+  .callout.test {
+    background: var(--green-soft);
+    border: 1px solid #a7f3d0;
+    color: #065f46;
+  }
+  .callout.note {
+    background: var(--amber-soft);
+    border: 1px solid #fde68a;
+    color: #92400e;
+  }
+  .callout.info {
+    background: var(--accent-soft);
+    border: 1px solid #bfdbfe;
+    color: #1e40af;
+  }
+  .callout b { color: inherit; }
+
+  /* ---------- Code blocks ---------- */
+  .code-wrap {
+    position: relative;
+    margin: 14px 0;
+  }
+  pre {
+    direction: ltr;
+    text-align: left;
+    font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+    background: var(--code-bg);
+    color: #e2e8f0;
+    padding: 40px 18px 18px;
+    border-radius: 12px;
+    font-size: .84rem;
+    line-height: 1.75;
+    overflow-x: auto;
+    white-space: pre;
+    border: 1px solid #1e293b;
+  }
+  pre::-webkit-scrollbar { height: 8px; }
+  pre::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+
+  .copy-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: #1e293b;
+    color: #94a3b8;
+    border: 1px solid #334155;
+    border-radius: 7px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: .74rem;
+    padding: 4px 12px;
+    cursor: pointer;
+    transition: all .2s;
+    z-index: 3;
+  }
+  .copy-btn:hover { background: #334155; color: #e2e8f0; }
+  .copy-btn.copied { background: var(--green); color: white; border-color: var(--green); }
+
+  code.inline {
+    direction: ltr;
+    display: inline-block;
+    background: #e2e8f0;
+    color: #0f172a;
+    padding: 1px 8px;
+    border-radius: 6px;
+    font-family: 'Consolas', monospace;
+    font-size: .88em;
+    unicode-bidi: embed;
+  }
+
+  /* ---------- Tables ---------- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 18px 0;
+    font-size: .95rem;
+    background: var(--card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  th {
+    background: #f8fafc;
+    font-weight: 700;
+    text-align: right;
+    padding: 12px 16px;
+    border-bottom: 2px solid var(--border);
+    color: var(--text);
+  }
+  td {
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border);
+    color: #334155;
+  }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: #f8fafc; }
+
+  /* ---------- Title slide ---------- */
+  .title-slide {
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: radial-gradient(circle at 20% 20%, #e0efff 0%, transparent 55%),
+                radial-gradient(circle at 80% 80%, #dbeafe 0%, transparent 55%),
+                var(--bg);
+  }
+  .title-slide h1 {
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    background: linear-gradient(135deg, #027dfd, #38bdf8);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 18px;
+  }
+  .title-slide .lead {
+    font-size: 1.2rem;
+    max-width: 620px;
+    margin: 0 auto 32px;
+  }
+  .hint-keys {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 10px 20px;
+    border-radius: 999px;
+    font-size: .9rem;
+    color: var(--muted);
+    box-shadow: 0 2px 8px rgba(15,23,42,.05);
+  }
+  kbd {
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    border-bottom-width: 2px;
+    border-radius: 6px;
+    padding: 2px 9px;
+    font-family: 'Consolas', monospace;
+    font-size: .82rem;
+    color: #0f172a;
+  }
+
+  /* ---------- Video slide ---------- */
+  .video-layout {
+    display: grid;
+    grid-template-columns: 1fr 300px;
+    gap: 20px;
+    margin: 20px 0 10px;
+    align-items: start;
+  }
+
+  .video-player {
+    background: #0f172a;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    box-shadow: 0 8px 28px rgba(15,23,42,.18);
+  }
+  .video-player video {
+    width: 100%;
+    display: block;
+    aspect-ratio: 16/9;
+    background: #000;
+    object-fit: contain;
+  }
+  .video-caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 16px;
+    color: #e2e8f0;
+    font-size: .9rem;
+    font-weight: 600;
+    background: #0f172a;
+    border-top: 1px solid #1e293b;
+  }
+  .video-caption .dot {
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--accent);
+    flex-shrink: 0;
+  }
+
+  .playlist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .playlist-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: right;
+    transition: all .2s;
+    font-family: inherit;
+    color: var(--text);
+  }
+  .playlist-item:hover {
+    border-color: var(--accent);
+    transform: translateX(-2px);
+  }
+  .playlist-item.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+  }
+  .playlist-item .num {
+    width: 30px; height: 30px;
+    border-radius: 8px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: .85rem;
+    flex-shrink: 0;
+    color: var(--muted);
+  }
+  .playlist-item.active .num {
+    background: var(--accent);
+    color: white;
+  }
+  .playlist-item .info {
+    display: flex;
+    flex-direction: column;
+    text-align: right;
+    line-height: 1.4;
+  }
+  .playlist-item .info strong {
+    font-size: .92rem;
+    font-weight: 700;
+  }
+  .playlist-item .info small {
+    font-size: .78rem;
+    color: var(--muted);
+    font-weight: 400;
+  }
+  .playlist-item.active .info strong {
+    color: var(--accent);
+  }
+
+  /* ---------- Nav ---------- */
+  .nav {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    height: 74px;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 6vw;
+    z-index: 90;
+  }
+  .nav-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 22px;
+    font-family: 'Vazirmatn', sans-serif;
+    font-size: .95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .nav-btn:hover { background: #0268d4; transform: translateY(-1px); }
+  .nav-btn:disabled {
+    background: #e2e8f0;
+    color: #94a3b8;
+    cursor: not-allowed;
+    transform: none;
+  }
+  .nav-btn.ghost {
+    background: transparent;
+    color: var(--muted);
+    border: 1px solid var(--border);
+  }
+  .nav-btn.ghost:hover { background: #f1f5f9; }
+
+  .counter {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .counter span { color: var(--accent); }
+
+  /* ---------- Misc ---------- */
+  .emoji-big { font-size: 2.6rem; margin-bottom: 12px; display: block; }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 14px 0;
+  }
+  .mini-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px 20px;
+  }
+  .mini-card h4 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--accent);
+  }
+  .mini-card p { font-size: .92rem; margin: 0; color: #475569; }
+
+  .hl {
+    background: #fef08a;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-weight: 600;
+  }
+
+  @media (max-width: 820px) {
+    .video-layout { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 720px) {
+    .slide { padding: 40px 6vw 96px; }
+    .two-col { grid-template-columns: 1fr; }
+    .nav { padding: 0 4vw; }
+    .nav-btn { padding: 9px 16px; font-size: .85rem; }
+  }
+</style>
+  </div>
+  <div data-note-body>
+<div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 -->
+  <section class="slide title-slide active">
+    <span class="emoji-big">🚀</span>
+    <h1>جزوه تعاملی فلاتر</h1>
+    <p class="lead">از نصب روی ویندوز تا ساخت اولین اپلیکیشن To-Do List وب — و بعدش خروجی اندروید. بدون پیش‌نیاز، بدون دردسر.</p>
+    <div class="hint-keys">
+      <span>برای حرکت:</span>
+      <kbd>Space</kbd>
+      <span>یا</span>
+      <kbd>←</kbd>
+      <span>یا دکمه‌های پایین</span>
+    </div>
+  </section>
+
+  <!-- 2 — Day 2 Videos -->
+  <!-- 3 -->
+  <section class="slide">
+    <span class="kicker">آشنایی</span>
+    <h2>فلاتر اصلاً چیست؟</h2>
+    <p class="lead">فلاتر یک ابزار رایگان از گوگل است که با آن <strong>یک بار کد می‌نویسید</strong> و همان کد را می‌توانید روی <em>موبایل</em>، <em>وب</em> و <em>کامپیوتر</em> اجرا کنید.</p>
+
+    <div class="card">
+      <h3 style="margin-top:0">🎯 یک مثال ساده</h3>
+      <p>فرض کنید یک دستور پخت کیک دارید. با فلاتر، همان یک دستور را می‌توانید در سه آشپزخانه مختلف (موبایل، وب، دسکتاپ) بپزید. لازم نیست برای هر آشپزخانه دستور جداگانه بنویسید.</p>
+      <p style="margin-bottom:0">نتیجه: <strong>سرعت بیشتر، هزینه کمتر، کد کمتر.</strong></p>
+    </div>
+
+    <div class="callout info">
+      <span class="icon">💡</span>
+      <div>فلاتر خودش یک زبان جداگانه دارد به نام <strong>Dart</strong>. نگران نباشید — در همین جزوه با آن آشنا می‌شوید و کدهایش را با کمک هوش مصنوعی می‌نویسیم.</div>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section class="slide">
+    <span class="kicker">آشنایی</span>
+    <h2>با فلاتر چه چیزهایی می‌شود ساخت؟</h2>
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>📱 موبایل</h4>
+        <p>اپلیکیشن‌های اندروید و iOS با ظاهر طبیعی و روان</p>
+      </div>
+      <div class="mini-card">
+        <h4>🌐 وب</h4>
+        <p>سایت‌ها و وب‌اپ‌های تعاملی (همان چیزی که امروز می‌سازیم)</p>
+      </div>
+      <div class="mini-card">
+        <h4>💻 دسکتاپ</h4>
+        <p>برنامه برای ویندوز، مک و لینوکس</p>
+      </div>
+      <div class="mini-card">
+        <h4>⚙️ دستگاه‌های هوشمند</h4>
+        <p>حتی روی تلویزیون و دستگاه‌های IoT هم قابل اجراست</p>
+      </div>
+    </div>
+
+    <h3>مزیت اصلی برای ما</h3>
+    <p>فلاتر به شما اجازه می‌دهد <strong>بدون دانش عمیق HTML/CSS/JavaScript</strong> اپ بسازید. همین الان می‌توانیم یک اپ وب تعاملی بسازیم و در مرورگر اجرا کنیم.</p>
+  </section>
+
+  <!-- 5 -->
+  <section class="slide">
+    <span class="kicker">آشنایی</span>
+    <h2>نقشه راه ما</h2>
+    <p class="lead">قرار است هر جلسه یک قدم کوچک برداریم و بعد از هر قدم، آن را تست کنیم. اگر تست پاس شد، می‌رویم قدم بعد.</p>
+
+    <table>
+      <tr><th>جلسه</th><th>موضوع</th><th>خروجی قابل تست</th></tr>
+      <tr><td>۰</td><td>معرفی فلاتر</td><td>—</td></tr>
+      <tr><td>۱</td><td>نصب فلاتر روی ویندوز</td><td><code class="inline">flutter doctor</code> سالم</td></tr>
+      <tr><td>۲</td><td>VS Code و اولین پروژه</td><td>باز شدن Chrome</td></tr>
+      <tr><td>۳</td><td>ساخت To-Do List با AI</td><td>اپ کارکننده در وب</td></tr>
+      <tr><td>۴</td><td>خروجی اندروید (APK)</td><td>نصب APK روی گوشی</td></tr>
+      <tr><td>۵</td><td>قابلیت‌های بیشتر</td><td>پروژه مستقل</td></tr>
+    </table>
+  </section>
+
+  <!-- 6 -->
+  <section class="slide">
+    <span class="kicker">قبل از شروع</span>
+    <h2>چند اصطلاح که باید بدانید</h2>
+    <p class="lead">این‌ها را یک بار برای همیشه یاد بگیرید تا بقیه جزوه روان بخواند.</p>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>PowerShell</h4>
+        <p>یک پنجره ساده در ویندوز که به جای کلیک، با <strong>تایپ دستور</strong> کار می‌کنید. فلاتر را این‌طوری نصب و اجرا می‌کنیم.</p>
+      </div>
+      <div class="mini-card">
+        <h4>VS Code</h4>
+        <p>یک برنامه برای <strong>نوشتن و خواندن کد</strong>. فایل‌های پروژه را اینجا باز می‌کنیم و با AI هم داخلش کار می‌کنیم.</p>
+      </div>
+      <div class="mini-card">
+        <h4>PATH</h4>
+        <p>دفترچه‌آدرس ویندوز است. وقتی یک برنامه را در PATH قرار می‌دهید، ویندوز از هر جایی آن را پیدا می‌کند.</p>
+      </div>
+      <div class="mini-card">
+        <h4>Environment Variable</h4>
+        <p>تنظیمات <strong>دائمی</strong> سیستم است. مثل نوشتن شماره‌ای روی یخچال که همیشه می‌بینید.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="slide">
+    <span class="kicker">قبل از شروع</span>
+    <h2>میرور (Mirror) چیست و چرا لازم است؟</h2>
+
+    <div class="callout info">
+      <span class="icon">🪞</span>
+      <div>کلمه <strong>Mirror</strong> یعنی «آینه». وقتی سرور اصلی (اینجا سرورهای گوگل) از کشور ما کند یا سخت‌دسترس باشد، از یک <strong>کپی از همان فایل‌ها</strong> روی سروری دیگر استفاده می‌کنیم که سریع‌تر جواب می‌دهد.</div>
+    </div>
+
+    <p>در این جزوه از <strong>میرور چین</strong> استفاده می‌کنیم که یک کپی رسمی و امن از فایل‌های فلاتر است:</p>
+
+    <ul>
+      <li><strong>سرعت دانلود بالاتر</strong> — بسته‌ها در چند ثانیه دانلود می‌شوند</li>
+      <li><strong>پایدارتر</strong> — قطع و وصل کمتری دارد</li>
+      <li><strong>فایل‌ها دقیقاً همان فایل‌های رسمی هستند</strong> — نگران امنیت نباشید</li>
+    </ul>
+
+    <div class="callout note">
+      <span class="icon">⚠️</span>
+      <div>اگر اینترنت شما بدون مشکل به گوگل وصل می‌شود، انجام این مرحله اختیاری است. ولی انجامش ضرری ندارد.</div>
+    </div>
+  </section>
+
+  <!-- 8 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۱ — گام ۱</span>
+    <h2>تنظیم میرور چین</h2>
+    <p><strong>PowerShell</strong> را باز کنید (روی Start کلیک کنید، تایپ کنید PowerShell و Enter بزنید). این دو دستور را یکی‌یکی اجرا کنید:</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>$env:PUB_HOSTED_URL="https://pub.flutter-io.cn"
+$env:FLUTTER_STORAGE_BASE_URL="https://storage.flutter-io.cn"</pre>
+    </div>
+
+    <p>این دستورات فقط تا وقتی این پنجره باز است فعال هستند. در گام ۳ آن‌ها را دائمی می‌کنیم.</p>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> دستور زیر را بزنید. باید آدرس میرور را چاپ کند و هیچ خطایی نبینید.</div>
+    </div>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>echo $env:PUB_HOSTED_URL</pre>
+    </div>
+  </section>
+
+  <!-- 9 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۱ — گام ۲</span>
+    <h2>دانلود و استخراج Flutter SDK</h2>
+
+    <div class="callout info">
+      <span class="icon">📦</span>
+      <div><strong>SDK</strong> یعنی «جعبه‌ابزار نرم‌افزاری». فلاتر برای ساختن اپ، به یک سری ابزار و کتابخانه نیاز دارد که همه در همین پکیج هستند.</div>
+    </div>
+
+    <ol>
+      <li>به سایت میرور بروید: <code class="inline">https://docs.flutter.cn/install/archive/</code></li>
+      <li>نسخه <strong>Stable</strong> مخصوص ویندوز (فایل <code class="inline">.zip</code>) را دانلود کنید.</li>
+      <li>یک پوشه با مسیر ساده بسازید؛ مثلاً <code class="inline">C:\dev</code>. از مسیر دارای فاصله یا حروف فارسی استفاده نکنید.</li>
+      <li>فایل ZIP را در <code class="inline">C:\dev</code> استخراج کنید. حالا مسیر <code class="inline">C:\dev\flutter</code> را خواهید داشت.</li>
+    </ol>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> در پوشه <code class="inline">C:\dev\flutter</code> فایلی به نام <code class="inline">flutter.bat</code> باید وجود داشته باشد.</div>
+    </div>
+  </section>
+
+  <!-- 10 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۱ — گام ۳</span>
+    <h2>افزودن Flutter به PATH</h2>
+    <p>می‌خواهیم ویندوز از هر جایی دستور <code class="inline">flutter</code> را بشناسد. برای این کار مسیرش را به PATH اضافه می‌کنیم.</p>
+
+    <ol>
+      <li>در ویندوز، <strong>Environment Variables</strong> را باز کنید (از Start تایپ کنید Environment).</li>
+      <li>در بخش <strong>Path</strong>، مسیر <code class="inline">C:\dev\flutter\bin</code> را اضافه کنید.</li>
+      <li>دو متغیر میرور را هم به صورت <strong>System Variable</strong> اضافه کنید تا دائمی شوند:
+        <ul>
+          <li><code class="inline">PUB_HOSTED_URL</code> = <code class="inline">https://pub.flutter-io.cn</code></li>
+          <li><code class="inline">FLUTTER_STORAGE_BASE_URL</code> = <code class="inline">https://storage.flutter-io.cn</code></li>
+        </ul>
+      </li>
+    </ol>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> یک <strong>PowerShell جدید</strong> باز کنید (مهم: جدید باشد تا PATH به‌روز شود) و بزنید:</div>
+    </div>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>flutter --version</pre>
+    </div>
+
+    <p>اگر شماره نسخه فلاتر چاپ شد، عالی است.</p>
+  </section>
+
+  <!-- 11 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۱ — گام ۴</span>
+    <h2>بررسی سلامت نصب با flutter doctor</h2>
+    <p>فلاتر یک دستور جادویی دارد به نام <strong>doctor</strong> که مثل یک دکتر، همه چیز را بررسی می‌کند و می‌گوید چه چیزی سالم است و چه چیزی نه.</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>flutter doctor</pre>
+    </div>
+
+    <p>خروجی شامل چند خط با علامت ✅ یا ❌ است. مثلاً:</p>
+    <ul>
+      <li>اگر بخش <strong>Flutter</strong> و <strong>Chrome</strong> سبز بود، آماده‌اید 🎉</li>
+      <li>اگر بخش <strong>Android</strong> قرمز بود، اصلاً نگران نباشید — ما فعلاً فقط وب کار می‌کنیم.</li>
+    </ul>
+
+    <div class="callout note">
+      <span class="icon">💡</span>
+      <div>ما اندروید را در جلسه ۴ اضافه می‌کنیم. تا آن موقع، فقط وب برای ما کافی است.</div>
+    </div>
+  </section>
+
+  <!-- 12 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۲ — گام ۱</span>
+    <h2>نصب VS Code و افزونه‌ها</h2>
+    <p><strong>VS Code</strong> برنامه‌ای است که در آن کد را می‌بینیم و ویرایش می‌کنیم. اگر نصب ندارید، از سایت رسمی دانلود کنید.</p>
+
+    <h3>افزونه‌های لازم</h3>
+    <p>در VS Code، پنل <strong>Extensions</strong> را باز کنید (کلید <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>X</kbd>) و این دو افزونه را نصب کنید:</p>
+
+    <ul>
+      <li><strong>Flutter</strong> (توسط تیم رسمی فلاتر)</li>
+      <li><strong>Dart</strong> (توسط تیم رسمی Dart)</li>
+    </ul>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> در پنل Extensions، نام Flutter و Dart را با برچسب «Installed» ببینید.</div>
+    </div>
+  </section>
+
+  <!-- 13 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۲ — گام ۲</span>
+    <h2>ساخت اولین پروژه وب</h2>
+    <p>حالا زمان ساختن است! دستور زیر یک پروژه کامل فلاتر می‌سازد که برای اجرا در مرورگر آماده است.</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>flutter create todo_web
+cd todo_web</pre>
+    </div>
+
+    <div class="callout info">
+      <span class="icon">📁</span>
+      <div>دستور <code class="inline">flutter create</code> یک پوشه پر از فایل‌های آماده می‌سازد. شما لازم نیست همه را بشناسید. فقط بدانید پوشه <code class="inline">web/</code> مخصوص اجرا در مرورگر است.</div>
+    </div>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> پوشه <code class="inline">todo_web</code> ساخته شده و داخل آن پوشه <code class="inline">web</code> وجود دارد.</div>
+    </div>
+  </section>
+
+  <!-- 14 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۲ — گام ۳</span>
+    <h2>اجرای پروژه در Chrome</h2>
+    <p>داخل پوشه پروژه، این دستور را بزنید:</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>flutter run -d chrome</pre>
+    </div>
+
+    <p>چند لحظه صبر کنید. Chrome باز می‌شود و اپلیکیشن پیش‌فرض فلاتر (یک صفحه شمارنده) را می‌بینید. تبریک! اولین اپ فلاتر شما اجرا شد 🎉</p>
+
+    <h3>قابلیت جادویی: Hot Reload</h3>
+    <p>در ترمینال VS Code، کلید <kbd>r</kbd> را بزنید. تغییرات کد بدون بستن و باز کردن مجدد، در لحظه روی صفحه اعمال می‌شوند. این همان چیزی است که توسعه با فلاتر را سریع می‌کند.</p>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> صفحه شمارنده را در Chrome ببینید و با کلیک روی دکمه +، عدد را بالا ببرید.</div>
+    </div>
+  </section>
+
+  <!-- 15 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۳ — مقدمه</span>
+    <h2>چرا پوشه‌بندی (معماری) مهم است؟</h2>
+    <p class="lead">اگر همه چیز را یک‌جا بریزیم، بعد از مدتی پیدا کردن فایل‌ها سخت می‌شود. مثل کمدی که همه لباس‌ها را در یک کشو ریخته باشیم.</p>
+
+    <div class="card">
+      <h3 style="margin-top:0">🏗️ راه‌حل: معماری ماژولار Feature-First</h3>
+      <p>هر قابلیت (مثل To-Do) یک <strong>پوشه مستقل</strong> دارد و داخل آن، سه لایه مجزا:</p>
+      <ul style="margin-bottom:0">
+        <li><strong>Domain</strong> — قوانین اصلی (تسک چیست؟)</li>
+        <li><strong>Data</strong> — انبار (کجا ذخیره شود؟)</li>
+        <li><strong>Presentation</strong> — ظاهر (چه دیده می‌شود؟)</li>
+      </ul>
+    </div>
+
+    <div class="callout info">
+      <span class="icon">🧠</span>
+      <div>از این به بعد، <strong>کدنویسی دستی را کنار می‌گذاریم</strong> و با <strong>پرامپت‌های دقیق</strong> از هوش مصنوعی می‌خواهیم کد را بسازد.</div>
+    </div>
+  </section>
+
+  <!-- 16 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۳ — گام ۱</span>
+    <h2>ساخت ساختار پوشه‌ها با AI</h2>
+    <p>این پرامپت را به دستیار AI داخل VS Code بدهید:</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>You are a senior Flutter developer. Refactor my Flutter project to use a feature-first clean architecture folder structure. Create a `features/` directory, and inside it, create a `todo/` folder. Inside `features/todo/`, create three subfolders: `data/`, `domain/`, and `presentation/`. Do not move the existing files yet; just create the folders and an empty `.gitkeep` file in each. Explain the purpose of each layer in one sentence.</pre>
+    </div>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> در VS Code پوشه <code class="inline">lib/features/todo/</code> و زیرپوشه‌های <code class="inline">data</code>، <code class="inline">domain</code>، <code class="inline">presentation</code> را ببینید.</div>
+    </div>
+  </section>
+
+  <!-- 17 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۳ — گام ۲</span>
+    <h2>لایه Domain: قوانین اصلی</h2>
+    <p>اینجا مشخص می‌کنیم «تسک» چیست و Repository چه کارهایی باید بتواند بکند.</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>Inside `lib/features/todo/domain/`, create a simple `Todo` entity class with three fields: `id` (String), `title` (String), and `isDone` (bool). Use a `const` constructor. Then create an abstract `TodoRepository` interface with two methods: `Future&lt;List&lt;Todo&gt;&gt; getTodos()` and `Future&lt;void&gt; addTodo(Todo todo)`. Keep it minimal.</pre>
+    </div>
+
+    <div class="callout info">
+      <span class="icon">📖</span>
+      <div><strong>Entity</strong> یعنی «موجودیت» — یک کلاس ساده که شکل داده اصلی ما را تعریف می‌کند. <strong>Repository</strong> یعنی «مخزن» — یک قرارداد که می‌گوید داده‌ها چطور خوانده/نوشته شوند، بدون اینکه بگوید کجا.</div>
+    </div>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> فایل‌های <code class="inline">todo.dart</code> و <code class="inline">todo_repository.dart</code> در پوشه <code class="inline">domain</code> ساخته شده‌اند.</div>
+    </div>
+  </section>
+
+  <!-- 18 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۳ — گام ۳</span>
+    <h2>لایه Data: پیاده‌سازی انبار</h2>
+    <p>حالا یک پیاده‌سازی ساده از Repository می‌سازیم که داده را فقط در حافظه نگه می‌دارد (بعداً به ذخیره‌سازی دائمی ارتقا می‌دهیم).</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>Inside `lib/features/todo/data/`, create an in-memory implementation of `TodoRepository` called `InMemoryTodoRepository`. It should hold a `List&lt;Todo&gt;` and implement the two methods. For now, `addTodo` just adds to the list. No persistence needed.</pre>
+    </div>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> فایل <code class="inline">in_memory_todo_repository.dart</code> در پوشه <code class="inline">data</code> وجود دارد.</div>
+    </div>
+  </section>
+
+  <!-- 19 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۳ — گام ۴</span>
+    <h2>لایه Presentation: رابط کاربری</h2>
+    <p>حالا صفحه‌ای که کاربر می‌بیند را می‌سازیم.</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>Inside `lib/features/todo/presentation/`, create a `TodoPage` widget. It should be a `StatefulWidget` that uses `InMemoryTodoRepository`. Display a `ListView` of todos with a `Checkbox` to toggle `isDone`. Add a `FloatingActionButton` that opens a dialog to enter a new todo title and adds it. Keep the UI clean and minimal. Update `main.dart` to show `TodoPage` as the home.</pre>
+    </div>
+
+    <div class="callout note">
+      <span class="icon">🧩</span>
+      <div><strong>Widget</strong> در فلاتر مثل یک قطعه لِگو است. هر چیزی که روی صفحه می‌بینید (دکمه، متن، لیست، صفحه) یک Widget است. <strong>StatefulWidget</strong> یعنی ویجتی که می‌تواند تغییر کند و دوباره رندر شود (مثل لیست تسک‌ها که با اضافه شدن آیتم تازه می‌شود).</div>
+    </div>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> با <code class="inline">flutter run -d chrome</code> اجرا کنید. باید بتوانید تسک اضافه کنید و تیک بزنید.</div>
+    </div>
+  </section>
+
+  <!-- 20 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۳ — عیب‌یابی</span>
+    <h2>اگر خطا گرفتیم چه کنیم؟</h2>
+    <p>خطا خوردن کاملاً طبیعی است. مهم این است که بدانید چه کار کنید.</p>
+
+    <h3>قانون طلایی</h3>
+    <p>متن کامل خطا را کپی کنید و به AI بدهید با این ساختار:</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>Fix this error: [متن کامل خطا را اینجا بچسبانید]</pre>
+    </div>
+
+    <ul>
+      <li>اگر AI راه‌حل نداد، خطا را دقیق‌تر توضیح دهید: در کدام فایل، در چه لحظه‌ای رخ داد؟</li>
+      <li>همیشه قبل از تغییرات بزرگ، از پروژه یک کپی بگیرید</li>
+      <li>در VS Code، پنل Problems (کلید <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>M</kbd>) هم خطاها را نشان می‌دهد</li>
+    </ul>
+
+    <div class="callout info">
+      <span class="icon">🎯</span>
+      <div>نکته مهم: AI را مثل یک همکار ارشد ببینید، نه یک جادوگر. هر چه پرامپت شما دقیق‌تر باشد، نتیجه بهتر است.</div>
+    </div>
+  </section>
+
+  <!-- 21 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۴</span>
+    <h2>خروجی اندروید — مقدمه</h2>
+    <p class="lead">حالا که اپ وب کار می‌کند، بیایید همان اپ را برای موبایل هم بسازیم.</p>
+
+    <div class="two-col">
+      <div class="mini-card">
+        <h4>Android SDK چیست؟</h4>
+        <p>جعبه‌ابزار اندروید. فلاتر برای ساخت اپ اندروید به آن نیاز دارد. معمولاً همراه <strong>Android Studio</strong> نصب می‌شود.</p>
+      </div>
+      <div class="mini-card">
+        <h4>APK چیست؟</h4>
+        <p>فایل نصب اپلیکیشن اندروید. همان چیزی که در گوشی نصب می‌کنید. مشابه <code class="inline">.exe</code> در ویندوز.</p>
+      </div>
+    </div>
+
+    <div class="callout note">
+      <span class="icon">🔧</span>
+      <div>قبل از ادامه، <code class="inline">flutter doctor</code> را اجرا کنید و خطاهای مربوط به Android را برطرف کنید (نصب Android Studio یا Command-line Tools).</div>
+    </div>
+  </section>
+
+  <!-- 22 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۴ — گام ۱</span>
+    <h2>افزودن پلتفرم اندروید به پروژه</h2>
+    <p>داخل پوشه پروژه، این دستور را بزنید تا پوشه <code class="inline">android/</code> به پروژه اضافه شود:</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>flutter create . --platforms android</pre>
+    </div>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> پوشه <code class="inline">android</code> در ریشه پروژه ایجاد شده است.</div>
+    </div>
+  </section>
+
+  <!-- 23 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۴ — گام ۲</span>
+    <h2>Keystore چیست و چرا لازم است؟</h2>
+
+    <div class="callout info">
+      <span class="icon">🔑</span>
+      <div><strong>Keystore</strong> مثل مُهر شخصی شماست. وقتی اپ را در Google Play منتشر می‌کنید، گوگل با این مُهر می‌فهمد آپدیت‌های بعدی هم واقعاً از طرف شماست. اگر این فایل را گم کنید، دیگر نمی‌توانید اپ را آپدیت کنید!</div>
+    </div>
+
+    <p>در PowerShell این دستور را بزنید (مسیر را با نام کاربری خودتان عوض کنید):</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>keytool -genkey -v -keystore C:\Users\<span class="hl">YourName</span>\release-key.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias release-key</pre>
+    </div>
+
+    <div class="callout note">
+      <span class="icon">⚠️</span>
+      <div>رمزهایی که انتخاب می‌کنید را <strong>حتماً جایی امن یادداشت کنید</strong>. بدون آن‌ها نمی‌توانید APK بسازید.</div>
+    </div>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> فایل <code class="inline">release-key.jks</code> در مسیر مشخص‌شده ساخته شده باشد.</div>
+    </div>
+  </section>
+
+  <!-- 24 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۴ — گام ۳</span>
+    <h2>تنظیم فایل key.properties</h2>
+    <p>در پوشه <code class="inline">android/</code> فایلی به نام <code class="inline">key.properties</code> بسازید:</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>storePassword=رمز_خودتان
+keyPassword=رمز_خودتان
+keyAlias=release-key
+storeFile=C:\\Users\\<span class="hl">YourName</span>\\release-key.jks</pre>
+    </div>
+
+    <div class="callout note">
+      <span class="icon">🔒</span>
+      <div>این فایل را در <code class="inline">.gitignore</code> قرار دهید تا رمزها به Git ارسال نشوند.</div>
+    </div>
+  </section>
+
+  <!-- 25 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۴ — گام ۴</span>
+    <h2>تنظیم build.gradle با AI</h2>
+    <p>این پرامپت را به AI بدهید:</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>In `android/app/build.gradle`, add the keystore reading logic above the `android {}` block. Then modify `signingConfigs` to use the release keystore from `key.properties`, and make sure `buildTypes.release` uses `signingConfigs.release`. Use the exact syntax from the official Flutter Android release guide.</pre>
+    </div>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> فایل <code class="inline">build.gradle</code> بدون خطا ذخیره شود (AI باید کد کامل را بدهد).</div>
+    </div>
+  </section>
+
+  <!-- 26 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۴ — گام ۵</span>
+    <h2>ساخت فایل APK</h2>
+    <p>حالا کافی است بگوییم «APK بساز»:</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>flutter build apk --release</pre>
+    </div>
+
+    <p>پس از پایان، فایل خروجی در این مسیر است:</p>
+
+    <div class="code-wrap">
+      <button class="copy-btn">کپی</button>
+      <pre>build/app/outputs/flutter-apk/app-release.apk</pre>
+    </div>
+
+    <div class="callout test">
+      <span class="icon">✅</span>
+      <div><strong>تست:</strong> فایل APK را روی یک گوشی اندروید (در حالت اجازه نصب از منبع ناشناس) نصب کنید. اگر باز شد، تمام! 🎉</div>
+    </div>
+  </section>
+
+  <!-- 27 -->
+  <section class="slide">
+    <span class="kicker">جلسه ۵</span>
+    <h2>قدم‌های بعدی — ایده‌های توسعه</h2>
+    <p class="lead">حالا که پایه را دارید، هر قابلیتی را می‌توانید با یک پرامپت اضافه کنید.</p>
+
+    <div class="card">
+      <h3 style="margin-top:0">💾 ذخیره‌سازی دائمی</h3>
+      <div class="code-wrap">
+        <button class="copy-btn">کپی</button>
+        <pre>Replace InMemoryTodoRepository with a SharedPreferences-based implementation. Add the shared_preferences package and persist the todo list as JSON.</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">🌗 تم تاریک/روشن</h3>
+      <div class="code-wrap">
+        <button class="copy-btn">کپی</button>
+        <pre>Add a ThemeMode toggle to the app. Use a simple InheritedWidget or provider to manage the theme. Keep it minimal.</pre>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top:0">🔎 فیلتر تسک‌ها</h3>
+      <div class="code-wrap">
+        <button class="copy-btn">کپی</button>
+        <pre>Add three filter tabs (All, Active, Done) to TodoPage. Filter the displayed todos accordingly.</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28 -->
+  <section class="slide">
+    <span class="kicker">جمع‌بندی</span>
+    <h2>خلاصه کل مسیر</h2>
+
+    <table>
+      <tr><th>جلسه</th><th>موضوع</th><th>خروجی قابل تست</th></tr>
+      <tr><td>۰</td><td>معرفی فلاتر</td><td>—</td></tr>
+      <tr><td>۱</td><td>نصب + میرور</td><td><code class="inline">flutter doctor</code> سالم</td></tr>
+      <tr><td>۲</td><td>VS Code + پروژه وب</td><td><code class="inline">flutter run -d chrome</code></td></tr>
+      <tr><td>۳</td><td>To-Do List با AI</td><td>تسک اضافه/تیک در Chrome</td></tr>
+      <tr><td>۴</td><td>خروجی اندروید</td><td>APK نصب‌شده</td></tr>
+      <tr><td>۵</td><td>قابلیت‌های بیشتر</td><td>پروژه مستقل</td></tr>
+    </table>
+
+    <div class="callout info" style="margin-top:24px">
+      <span class="icon">🌟</span>
+      <div><strong>نکته طلایی:</strong> بعد از هر پرامپت، اول <strong>تست کن</strong>. اگر کار کرد، به قدم بعد برو. اگر نکرد، خطا را به AI بده. همین چرخه «پرامپت ← تست ← اصلاح» تمام یادگیری شما را می‌سازد.</div>
+    </div>
+  </section>
+
+  <!-- 29 -->
+  <section class="slide title-slide">
+    <span class="emoji-big">🎉</span>
+    <h1>شروع کن!</h1>
+    <p class="lead">حالا جزوه را ببندید و PowerShell را باز کنید. اولین قدم فقط یک دستور است: میرور را تنظیم کن، بعد <code class="inline" style="font-size:.9em">flutter doctor</code> را بزن.</p>
+    <div class="hint-keys">
+      <span>موفق باشی 🚀</span>
+    </div>
+  </section>
+
+</div>
+
+<!-- Navigation -->
+<div class="nav">
+  <button class="nav-btn ghost" id="prevBtn">→ قبلی</button>
+  <div class="counter"><span id="curNum">۱</span> / <span id="totalNum">۲۹</span></div>
+  <button class="nav-btn" id="nextBtn">بعدی ←</button>
+</div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const curNum = document.getElementById('curNum');
+  const totalNum = document.getElementById('totalNum');
+  const progressFill = document.getElementById('progressFill');
+  let current = 0;
+
+  const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+  function toFa(n) {
+    return String(n).split('').map(d => faDigits[+d] ?? d).join('');
+  }
+
+  function render() {
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    slides[current].scrollTop = 0;
+    curNum.textContent = toFa(current + 1);
+    totalNum.textContent = toFa(slides.length);
+    progressFill.style.width = ((current + 1) / slides.length * 100) + '%';
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+  }
+
+  function go(n) {
+    if (n < 0 || n >= slides.length || n === current) return;
+    // pause any playing video when leaving slide
+    document.querySelectorAll('video').forEach(v => v.pause());
+    current = n;
+    render();
+  }
+
+  prevBtn.addEventListener('click', () => go(current - 1));
+  nextBtn.addEventListener('click', () => go(current + 1));
+
+  document.addEventListener('keydown', (e) => {
+    const tag = e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'VIDEO' || tag === 'BUTTON') return;
+
+    // In RTL reading, "forward" is left arrow
+    if (e.key === 'ArrowLeft' || e.key === ' ' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(current + 1);
+    } else if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(current - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      go(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      go(slides.length - 1);
+    }
+  });
+
+  // Touch swipe
+  let touchX = null;
+  document.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, {passive:true});
+  document.addEventListener('touchend', e => {
+    if (touchX === null) return;
+    const dx = e.changedTouches[0].clientX - touchX;
+    if (Math.abs(dx) > 60) {
+      if (dx > 0) go(current + 1); else go(current - 1);
+    }
+    touchX = null;
+  }, {passive:true});
+
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pre = btn.parentElement.querySelector('pre');
+      const text = pre.innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'کپی شد ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'کپی';
+          btn.classList.remove('copied');
+        }, 1400);
+      }).catch(() => {
+        btn.textContent = 'خطا';
+        setTimeout(() => btn.textContent = 'کپی', 1400);
+      });
+    });
+  });
+
+  /* ---------- Video player ---------- */
+  (function initVideoPlayer() {
+    const video = document.getElementById('mainVideo');
+    const caption = document.getElementById('videoCaption');
+    const items = Array.from(document.querySelectorAll('.playlist-item'));
+    if (!video || items.length === 0) return;
+
+    let currentVideo = 0;
+
+    function setActive(idx) {
+      items.forEach((it, i) => it.classList.toggle('active', i === idx));
+      const item = items[idx];
+      caption.textContent = item.dataset.num + '. ' + item.dataset.title;
+    }
+
+    function playVideo(idx, autoplay = true) {
+      if (idx < 0 || idx >= items.length) return;
+      currentVideo = idx;
+      const item = items[idx];
+      video.src = item.dataset.src;
+      video.load();
+      if (autoplay) {
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      }
+      setActive(idx);
+    }
+
+    items.forEach((item, idx) => {
+      item.addEventListener('click', () => playVideo(idx, true));
+    });
+
+    video.addEventListener('ended', () => {
+      if (currentVideo < items.length - 1) {
+        playVideo(currentVideo + 1, true);
+      }
+    });
+
+    // Load first video source, but wait for user to press play
+    video.src = items[0].dataset.src;
+    setActive(0);
+  })();
+
+  render();
+</script>
+  </div>
+</template>
+
 <!-- ============= Data ============= -->
 <script>
 const V_JJ = 'https://s9.uupload.ir/files/dastyar/0-2026-python/ترم%20سوم/';
 const V_PY1 = 'https://s15.uupload.ir/files/dastyar/0-2026-python/ترم%20سوم/روز%20اول%20پایتون/';
 const V_PY2 = 'https://s15.uupload.ir/files/dastyar/0-2026-python/ترم%20سوم/روز%20دوم%20پایتون/';
 const V_FL = 'https://s13.uupload.ir/files/dastyar/ai%20flutter/01/';
+const V_FL2 = 'https://s13.uupload.ir/files/dastyar/ai%20flutter/02/';
+const V_PY3 = 'https://s13.uupload.ir/files/dastyar/0-2026-python/ترم%20سوم/روز%20سوم%20پایتون%20یا%20جنگو/';
 const V_D2 = 'https://s13.uupload.ir/files/danekar/%DA%A9%D9%85%D9%BE%20%D8%A7%D8%B5%D9%84%DB%8C/%D8%AA%D8%B1%D9%85%203/%D8%B1%D9%88%D8%B2%20%D8%AF%D9%88%D9%85/';
 
 const DATA = {
@@ -14401,7 +16368,7 @@ const DATA = {
         { title:'فریلنسری', desc:'آشنایی با فریلنسری و درآمد از آن', src:'https://s50.uupload.ir/files/dastyar/0-2026-python/ترم%20سوم/روز%20اول/فریلنسری.mp4', file:'t3-d1-freelancing.mp4', note:'note-freelancing' },
         { title:'سامانه CRM', desc:'معرفی و کار با سامانه CRM', src:V_JJ+'روز%20اول/روز%20اول%20سامانه%20crm.mp4', file:'t3-d1-crm.mp4', note:'note-crm-1' },
         { title:'فروشگاه اینترنتی', desc:'راه‌اندازی و مدیریت فروشگاه اینترنتی', src:V_JJ+'روز%20اول/روز%20اول%20فروشگاه%20اینترنتی.mp4', file:'t3-d1-online-shop.mp4', note:'note-online-shop-1' }
-        // جای خالی ۷ و ۸ — آماده برای پر کردن
+        // برای افزودن اسلات بیشتر در همین روز، یک آبجکت مشابه اضافه کنید.
       ],
       2: [
         { title:'انگیزشی — مسیر رشد متفاوت هرکس', desc:'', src:V_D2+'%D8%A7%D9%86%DA%AF%DB%8C%D8%B2%D8%B4%DB%8C%20%D9%85%D8%B3%DB%8C%D8%B1%20%D8%B1%D8%B4%D8%AF%20%D9%85%D8%AA%D9%81%D8%A7%D9%88%D8%AA%20%D9%87%D8%B1%DA%A9%D8%B3.mp4', file:'t3-d2-01.mp4', note:null },
@@ -14412,6 +16379,7 @@ const DATA = {
         { title:'نفوذ به شرکت‌ها با CRM', desc:'', src:'https://s21.uupload.ir/files/danekar/%DA%A9%D9%85%D9%BE%20%D8%A7%D8%B5%D9%84%DB%8C/%D8%AA%D8%B1%D9%85%203/%D8%B1%D9%88%D8%B2%20%D8%AF%D9%88%D9%85/%D9%86%D9%81%D9%88%D8%B0%20%D8%A8%D9%87%20%D8%B4%D8%B1%DA%A9%D8%AA%D9%87%D8%A7%20%D8%A8%D8%A7%20CRM.mp4?', file:'t3-d2-06-crm.mp4', note:'note-crm-2' },
         { title:'بیزینس شخصی', desc:'', src:'https://s21.uupload.ir/files/danekar/%DA%A9%D9%85%D9%BE%20%D8%A7%D8%B5%D9%84%DB%8C/%D8%AA%D8%B1%D9%85%203/%D8%B1%D9%88%D8%B2%20%D8%AF%D9%88%D9%85/%D8%A8%DB%8C%D8%B2%DB%8C%D9%86%D8%B3%20%D8%B4%D8%AE%D8%B5%DB%8C.mp4', file:'t3-d2-07-business.mp4', note:'note-business-personal-2' }
       ]
+      // روزهای ۳ تا MAX_DAYS به‌صورت خودکار از PLACEHOLDER ساخته می‌شوند (پایین).
     }
   },
   python: {
@@ -14432,7 +16400,16 @@ const DATA = {
         videos: [
           { title:'کل جنگو در یک ویدیو', desc:'مرور کامل مسیر روز دوم — از نصب تا پنل ادمین', src:V_PY2+'2701%20djnago%20complete.mp4', file:'py-d2-01.mp4' }
         ]
+      },
+      3: {
+        note: 'note-django-3',
+        videos: [
+          { title:'شروع پروژه‌ی دانکار', desc:'ساخت venv و پروژه‌ی واقعی دانکار', src:V_PY3+'2801%20start%20danekarproject.mp4', file:'py-d3-01.mp4' },
+          { title:'طراحی UI با GPT', desc:'طراحی رابط کاربری آکادمی با کمک GPT', src:V_PY3+'2802%20design%20academy%20ui%20with%20gpt6.mp4', file:'py-d3-02.mp4' },
+          { title:'ساخت اپ Home', desc:'ساخت اپ home و اولین URL به صفحه‌ی خانه', src:V_PY3+'2803%20create%20home%20app.mp4', file:'py-d3-03.mp4' }
+        ]
       }
+      // روزهای ۴ تا MAX_DAYS به‌صورت خودکار از PLACEHOLDER ساخته می‌شوند.
     }
   },
   flutter: {
@@ -14448,12 +16425,48 @@ const DATA = {
           { title:'تکمیل نصب فلاتر', desc:'PATH و flutter doctor', src:V_FL+'0103%20complete%20flutter%20installation.mp4', file:'fl-d1-03.mp4' },
           { title:'ساخت اولین اپ', desc:'اجرای پروژه در Chrome', src:V_FL+'0104%20create%20firs%20app.mp4', file:'fl-d1-04.mp4' }
         ]
+      },
+      2: {
+        note: 'note-flutter-2',
+        videos: [
+          { title:'شروع اپ To-Do فلاتر', desc:'آماده‌سازی و شروع ساخت To-Do List', src:V_FL2+'0201%20start%20flutter%20todo%20app.mp4', file:'fl-d2-01.mp4' },
+          { title:'تکمیل اپ To-Do', desc:'اتمام ساخت و تست نهایی اپ', src:V_FL2+'0202%20complete%20todo%20app.mp4', file:'fl-d2-02.mp4' }
+        ]
       }
+      // روزهای ۳ تا MAX_DAYS به‌صورت خودکار از PLACEHOLDER ساخته می‌شوند.
     }
   }
 };
 
+/* ============================================================
+   تنظیم تعداد روزها
+   فقط همین عدد را عوض کنید (مثلاً 12 یا 30).
+   روزهایی که در DATA.days تعریف نشده‌اند، خالی و «به‌زودی» می‌مانند.
+   ============================================================ */
 const MAX_DAYS = 20;
+
+/* زیرساخت خالی برای روزهای تعریف‌نشده
+   - جلسات (slots): آرایه اسلات‌ها. هر اسلات:
+       { title:'عنوان', desc:'توضیح', src:'لینک ویدیو', file:'نام-دانلود.mp4', note:'note-xxx' یا null }
+     می‌توان فقط note گذاشت و src را خالی گذاشت (فقط جزوه).
+     می‌توان فقط src گذاشت و note را null کرد (فقط ویدیو).
+   - پایتون/فلاتر (note-videos):
+       { note:'note-xxx' یا null, videos:[ { title, desc, src, file }, ... ] }
+     note بدون videos = فقط جزوه
+     videos بدون note = فقط ویدیو
+*/
+function emptySlotsDay(){ return []; }
+function emptyNoteVideosDay(){ return { note: null, videos: [] }; }
+
+(function scaffoldMissingDays(){
+  Object.values(DATA).forEach(tab => {
+    for (let d = 1; d <= MAX_DAYS; d++){
+      if (tab.days[d] != null) continue;
+      tab.days[d] = (tab.type === 'slots') ? emptySlotsDay() : emptyNoteVideosDay();
+    }
+  });
+})();
+
 const fa = n => n.toLocaleString('fa-IR');
 
 /* ====================== Entry screen ====================== */
@@ -14571,6 +16584,27 @@ const state = { tab: 'jalasat', day: null };
 const tabsEl = document.getElementById('tabs');
 const contentEl = document.getElementById('content');
 
+/* آیا این روز محتوا دارد؟ (ویدیو با لینک یا جزوه) */
+function dayHasContent(tab, dayData){
+  if (!dayData) return false;
+  if (tab.type === 'slots'){
+    return dayData.some(s => s && ((s.src && String(s.src).trim()) || (s.note && document.getElementById(s.note))));
+  }
+  // note-videos
+  const hasNote = !!(dayData.note && document.getElementById(dayData.note));
+  const vids = dayData.videos || [];
+  const hasVid = vids.some(v => v && v.src && String(v.src).trim());
+  return hasNote || hasVid;
+}
+
+function countDayVideos(tab, dayData){
+  if (!dayData) return 0;
+  if (tab.type === 'slots'){
+    return dayData.filter(s => s && s.src && String(s.src).trim()).length;
+  }
+  return (dayData.videos || []).filter(v => v && v.src && String(v.src).trim()).length;
+}
+
 function buildTabs(){
   tabsEl.innerHTML = '';
   Object.entries(DATA).forEach(([key, info]) => {
@@ -14602,6 +16636,9 @@ function escapeHtml(s){
 function renderContent(){
   contentEl.innerHTML = '';
   const tab = DATA[state.tab];
+  if (state.day != null && (state.day < 1 || state.day > MAX_DAYS)){
+    state.day = null;
+  }
 
   if (state.day === null){
     const title = document.createElement('h2');
@@ -14623,20 +16660,18 @@ function renderContent(){
       btn.type = 'button';
       btn.className = 'day-btn';
 
-      let count = 0;
-      if (dayData){
-        if (tab.type === 'slots'){
-          count = dayData.filter(x => x && x.src).length;
-        } else {
-          count = (dayData.videos || []).length;
-        }
-      }
+      const ready = dayHasContent(tab, dayData);
+      const count = countDayVideos(tab, dayData);
+      const hasNoteOnly = ready && count === 0;
 
-      if (count === 0){
+      if (!ready){
         btn.disabled = true;
         btn.innerHTML = `<span class="num">${fa(i)}</span><span class="lbl">روز ${fa(i)}</span><small><svg class="icon"><use href="#i-lock"/></svg> به‌زودی</small>`;
       } else {
-        btn.innerHTML = `<span class="num">${fa(i)}</span><span class="lbl">روز ${fa(i)}</span><small><svg class="icon"><use href="#i-video"/></svg> ${fa(count)} ویدیو</small>`;
+        const meta = hasNoteOnly
+          ? `<small><svg class="icon"><use href="#i-book"/></svg> جزوه</small>`
+          : `<small><svg class="icon"><use href="#i-video"/></svg> ${fa(count)} ویدیو</small>`;
+        btn.innerHTML = `<span class="num">${fa(i)}</span><span class="lbl">روز ${fa(i)}</span>${meta}`;
         btn.addEventListener('click', () => {
           state.day = i;
           renderContent();
@@ -14671,7 +16706,7 @@ function renderContent(){
 
   if (tab.type === 'note-videos'){
     // Single note banner at top + all videos below
-    if (dayData.note){
+    if (dayData.note && document.getElementById(dayData.note)){
       const banner = document.createElement('div');
       banner.className = 'note-banner';
       banner.innerHTML = `
@@ -14689,8 +16724,18 @@ function renderContent(){
 
     const list = document.createElement('div');
     list.className = 'video-list';
-    (dayData.videos || []).forEach((v, i) => list.appendChild(buildVideoCard(v, i)));
-    contentEl.appendChild(list);
+    const vids = (dayData.videos || []).filter(v => v && v.src && String(v.src).trim());
+    if (vids.length === 0){
+      const empty = document.createElement('p');
+      empty.className = 'sub';
+      empty.textContent = dayData.note && document.getElementById(dayData.note)
+        ? 'برای این روز فقط جزوه ثبت شده است.'
+        : 'هیچ ویدیویی برای این روز ثبت نشده است.';
+      contentEl.appendChild(empty);
+    } else {
+      vids.forEach((v, i) => list.appendChild(buildVideoCard(v, i)));
+      contentEl.appendChild(list);
+    }
     return;
   }
 
@@ -14701,23 +16746,49 @@ function renderContent(){
   let rendered = 0;
   for (let i = 0; i < slots.length; i++){
     const slot = slots[i];
-    if (!slot || !slot.src) continue;
-    rendered++;
-    const card = buildVideoCard(slot, rendered - 1);
-    if (slot.note){
+    if (!slot) continue;
+    const hasSrc = !!(slot.src && String(slot.src).trim());
+    const hasNote = !!(slot.note && document.getElementById(slot.note));
+    if (!hasSrc && !hasNote) continue;
+
+    if (hasSrc){
+      rendered++;
+      const card = buildVideoCard(slot, rendered - 1);
+      if (hasNote){
+        const notesBtn = document.createElement('button');
+        notesBtn.type = 'button';
+        notesBtn.className = 'btn btn-outline';
+        notesBtn.innerHTML = `<svg class="icon"><use href="#i-book"/></svg> مشاهده جزوه`;
+        notesBtn.addEventListener('click', () => openNotes(slot.note, slot.title || 'جزوه'));
+        card.querySelector('.card-actions').insertBefore(notesBtn, card.querySelector('.card-actions').firstChild);
+      }
+      list.appendChild(card);
+    } else {
+      // فقط جزوه — بدون ویدیو
+      rendered++;
+      const card = document.createElement('article');
+      card.className = 'card';
+      card.innerHTML = `
+        <div class="card-head">
+          <div class="card-info">
+            <h3><span class="badge"><svg class="icon"><use href="#i-book"/></svg> ${fa(rendered)}</span> ${escapeHtml(slot.title || 'جزوه')}</h3>
+            <small>${escapeHtml(slot.desc || 'فقط جزوه — بدون ویدیو')}</small>
+          </div>
+          <div class="card-actions"></div>
+        </div>`;
       const notesBtn = document.createElement('button');
       notesBtn.type = 'button';
-      notesBtn.className = 'btn btn-outline';
+      notesBtn.className = 'btn btn-primary';
       notesBtn.innerHTML = `<svg class="icon"><use href="#i-book"/></svg> مشاهده جزوه`;
-      notesBtn.addEventListener('click', () => openNotes(slot.note, slot.title));
-      card.querySelector('.card-actions').insertBefore(notesBtn, card.querySelector('.card-actions').firstChild);
+      notesBtn.addEventListener('click', () => openNotes(slot.note, slot.title || 'جزوه'));
+      card.querySelector('.card-actions').appendChild(notesBtn);
+      list.appendChild(card);
     }
-    list.appendChild(card);
   }
   if (rendered === 0){
     const empty = document.createElement('p');
     empty.className = 'sub';
-    empty.textContent = 'هیچ ویدیویی برای این روز ثبت نشده است.';
+    empty.textContent = 'هیچ محتوایی برای این روز ثبت نشده است.';
     contentEl.appendChild(empty);
   } else {
     contentEl.appendChild(list);
